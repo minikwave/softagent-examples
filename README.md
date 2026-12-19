@@ -4,6 +4,10 @@ Standalone examples showing SoftAgent-style verification patterns.
 
 No SoftAgent or SoftPay installation required.
 
+## Infrastructure note
+Production SoftAgent and SoftPay run on **Railway** with **Aiven Postgres**.  
+These examples themselves need no hosting.
+
 ## Examples
 - `basic-receipt-check` — receipt-only policy
 - `softagent-style-flow` — Plan → Verify → DecisionTrace style
