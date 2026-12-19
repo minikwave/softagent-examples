@@ -2,14 +2,17 @@
 
 An agent wants to pay for something.
 
-1. It creates a run (a record of the task).
-2. It gets approval for the amount.
-3. SoftPay sends the payment and returns a receipt ID (like `rcpt_...`).
-4. The run stores that receipt ID so anyone can later check it.
+When you run it, you will see:
 
-No real money moves in this demo. It only shows how the pieces connect.
+1. A task is created
+2. Approval is given for a small amount
+3. A receipt ID is saved (example only)
+4. A clear final note: "Payment confirmed"
 
-Run it with:
+No real money moves.
+
 ```bash
 node demo.mjs
 ```
+
+The output is written so non-developers can follow the story.
