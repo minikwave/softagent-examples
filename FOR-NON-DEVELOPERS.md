@@ -11,9 +11,13 @@ These examples show how an AI agent can work with payments in a way that others 
 
 ## Try this first
 
+See the short list of things you can do right now:  
+[Try these 3 things today](https://github.com/minikwave/blockwave-modules/blob/main/docs/try-today.md)
+
+Or jump straight to the payment checker:
 1. Open the [x402 Evidence Check demo](https://github.com/minikwave/x402-evidence-check)
 2. Run it and open the page in your browser
-3. Click **Fill with sample values** or paste a real transaction
+3. Click **Try with sample values** or paste a real transaction
 4. See "Payment confirmed" or "Payment not confirmed"
 
 ## Plain-language demos in this repo
