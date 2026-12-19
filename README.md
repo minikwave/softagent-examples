@@ -4,6 +4,8 @@ Small examples that show how agents can work with payments and verification.
 
 No SoftAgent or SoftPay installation needed.
 
+**Not a developer?** Start with [For Non-Developers](./FOR-NON-DEVELOPERS.md).
+
 ## What you can look at
 
 - **end-to-end-demo** — shows a full flow from intent to receipt (plain language explanation inside)
