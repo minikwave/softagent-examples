@@ -1,24 +1,15 @@
 # SoftAgent Examples
 
-Standalone examples showing SoftAgent-style verification patterns.
+Small examples that show how agents can work with payments and verification.
 
-No SoftAgent or SoftPay installation required.
+No SoftAgent or SoftPay installation needed.
 
-## Infrastructure note
-Production SoftAgent and SoftPay run on **Railway** with **Aiven Postgres**.  
-These examples themselves need no hosting.
+## What you can look at
 
-## Examples
-- `basic-receipt-check` — receipt-only policy
-- `softagent-style-flow` — Plan → Verify → DecisionTrace style
-- `x402-after-payment` — external x402 check → verification decision
-- `softpay-receipt-ref` — consume SoftPay-style `rcpt_` public ref
-- `end-to-end-demo` — Run → Approval → Receipt connection demo
-- `x402-plus-verification` — x402 check combined with PASSED/FAILED decision
+- **end-to-end-demo** — shows a full flow from intent to receipt (plain language explanation inside)
+- **x402-plus-verification** — checks an on-chain payment and turns it into a simple pass/fail
+- Other folders — more technical patterns for developers
 
-All examples use public refs only and treat amount as a string.
+All examples keep amounts as text and only store public receipt references.
 
-## Related
-- [verification-core](https://github.com/minikwave/verification-core)
-- [x402-evidence-check](https://github.com/minikwave/x402-evidence-check)
-- [blockwave-modules](https://github.com/minikwave/blockwave-modules)
+Production systems run on Railway + Aiven. These examples run locally with no setup.
