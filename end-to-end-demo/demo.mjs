@@ -1,34 +1,29 @@
-// End-to-end demo: Run → Approval → SoftPay-style receipt ref
-// Independent example. No SoftAgent / SoftPay core required.
-// Amount is string. Evidence is public ref only.
+// End-to-end demo: from intent to receipt
+// No real money moves. Shows how the pieces connect.
+
+console.log("An agent wants to pay for API access.\n");
 
 const run = {
   id: "run_demo_001",
-  agent_id: "agent_demo",
   intent: "Pay for API access",
-  status: "awaiting_approval",
-  evidence_refs: [],
+  status: "waiting for approval",
 };
 
+console.log("1. Created a task record:", run.intent);
+
 const approval = {
-  id: "appr_demo_001",
-  run_id: run.id,
   amount: "0.005",
   currency: "USDC",
   status: "approved",
 };
 
-// Simulate SoftPay returning a public receipt ref
-const receiptRef = "rcpt_demo_abc123";
+console.log("2. Got approval for", approval.amount, approval.currency);
 
-// Attach receipt to run
-run.evidence_refs.push(receiptRef);
-run.status = "completed";
-run.decision_status = "PASSED";
-run.narrative = "Payment settled and receipt attached";
+const receiptId = "rcpt_demo_abc123";
 
-console.log("=== End-to-end Demo ===");
-console.log("Run:", run);
-console.log("Approval:", approval);
-console.log("Receipt ref attached:", receiptRef);
-console.log("Decision:", run.decision_status);
+console.log("3. Payment sent. Receipt ID:", receiptId);
+console.log("   (Anyone can use this ID later to check the payment.)\n");
+
+console.log("4. Task finished.");
+console.log("   Result: Payment confirmed");
+console.log("   Note: Paid 0.005 USDC for API access. Receipt saved.");
