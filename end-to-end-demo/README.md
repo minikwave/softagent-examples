@@ -1,20 +1,5 @@
-# What this demo shows
+# Recover a missing response
 
-An agent wants to pay for something.
+Run `node demo.mjs`. A simulated payment check matches, but the provider result is missing. The monitor holds the order. A later lookup of the same transaction can recover the result. Repeated requests reuse that decision.
 
-When you run it, you will see:
-
-1. A task is created
-2. Approval is given for a small amount
-3. A receipt ID is saved (example only)
-4. A clear final note: "Payment confirmed"
-
-No real money moves. This does not change SoftAgent or SoftPay.
-
-```bash
-node demo.mjs
-```
-
-You should see a short story ending with "Payment confirmed" and a receipt ID.
-
-The output is written so non-developers can follow the story.
+All inputs and callbacks are synthetic. There is no payment, order fulfillment or private service involved.
