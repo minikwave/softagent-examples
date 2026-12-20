@@ -1,28 +1,13 @@
-// Combine x402-evidence-check result with verification-core style decision
-// Independent example.
+import { readFile } from 'node:fs/promises';
+import { decideFromX402 } from '../evidence.mjs';
+import { order, simulatedTransfer } from '../fixture.mjs';
 
-import { checkX402Settlement } from "../../x402-evidence-check/src/index.js";
-
-// Simulated verification decision (mirrors verification-core PASSED/FAILED)
-function decideFromX402(result) {
-  if (result.verified) {
-    return { status: "PASSED", narrative: "On-chain settlement confirmed" };
-  }
-  return { status: "FAILED", narrative: result.reason || "Settlement not confirmed" };
+if (process.argv[2] === '--lookup') {
+  const input = JSON.parse(await readFile(process.argv[3], 'utf8'));
+  const {checkX402Settlement} = await import('../../x402-evidence-check/src/index.js');
+  const result = await checkX402Settlement(input);
+  console.log('Read-only x402 lookup. Local policy only.', decideFromX402(result));
+} else {
+  const result = await simulatedTransfer(order);
+  console.log('Synthetic x402 response. Local policy only.', decideFromX402(result));
 }
-
-async function main() {
-  // Replace with real values for a live demo
-  const result = await checkX402Settlement({
-    transactionHash: "0x0000000000000000000000000000000000000000000000000000000000000000",
-    expectedPayer: "0x0000000000000000000000000000000000000000",
-    expectedPayee: "0x0000000000000000000000000000000000000000",
-    expectedAmountMinor: "1000",
-  }).catch(() => ({ verified: false, reason: "demo_placeholder" }));
-
-  const decision = decideFromX402(result);
-  console.log("x402 result:", result);
-  console.log("Verification decision:", decision);
-}
-
-main();

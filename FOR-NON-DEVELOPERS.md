@@ -4,10 +4,10 @@ These examples show how an AI agent can work with payments in a way that others 
 
 ## What you will see
 
-- An agent decides to pay for something
-- It may need approval first
-- A payment is made and a receipt ID is saved
-- Later, anyone can use that receipt ID or a transaction to confirm the money moved
+- A simulated transfer matches the order
+- A missing provider response puts the order on hold
+- The same transaction is checked again after the response arrives
+- Duplicate requests reuse the saved result without initiating a payment
 
 ## Try this first
 
@@ -19,7 +19,7 @@ Or jump straight to the payment checker:
 2. Run it and open the page in your browser
 3. Use the **한글** button if you prefer Korean
 4. Click **Try with sample values** (form test only) or paste a real Base USDC transaction
-5. See "Payment confirmed" or a clear reason why not
+5. Check whether a transfer matched or the result is inconclusive. A match still needs separate ledger and finality checks.
 
 ## Plain-language demos in this repo
 
