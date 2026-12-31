@@ -90,5 +90,4 @@ transition dates and the ML-DSA / JOSE composite `-07` version pins.
 
 This repository is examples only. The SoftAgent engine, the SoftLedger ledger,
 environment variables, internal URLs, keys and customer data are not part of
-it. No license file is included yet — reuse terms await the maintainer's
-license decision.
+it. The repository's own code is licensed under Apache-2.0 (see [`LICENSE`](LICENSE)).
